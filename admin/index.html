@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>So Delicious · Control Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06110c;--side:#081a12;--card:#0c2017;--card2:#10291e;--ink:#eef0ea;--mut:#9fb1a6;--line:rgba(238,240,234,.1);--leaf:#22b45f;--leaf2:#17a352;--gold:#e2bd6e;--red:#e5534b;--r:14px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Tajawal,"Noto Sans Arabic",sans-serif}
+html[lang=en] body{font-family:Montserrat,system-ui,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--leaf)}
+h1,h2,h3{margin:0 0 .4em;line-height:1.25}
+.muted{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:700;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:rgba(238,240,234,.25)}
+.btn.p{background:var(--leaf2);border-color:transparent;color:#fff}
+.btn.d{color:#ffb3ad;border-color:rgba(229,83,75,.35)}
+.btn.s{min-height:32px;padding:0 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:17px;height:17px}
+input,select,textarea{width:100%;background:#071710;border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:40px}
+textarea{min-height:70px;resize:vertical;line-height:1.55}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(34,180,95,.45);border-color:transparent}
+label.f{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:800px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(226,189,110,.14);color:var(--gold)}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login .card{width:min(480px,100%);padding:30px;display:grid;gap:14px}
+#login img{height:44px;margin-bottom:6px}
+.help{font-size:13px;color:var(--mut);background:#071710;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.help ol{margin:6px 0 0;padding-inline-start:18px}
+/* app */
+#app{display:none;min-height:100vh;grid-template-columns:240px 1fr}
+#app.on{display:grid}
+aside{background:var(--side);border-inline-end:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+aside img{height:36px;margin:4px 8px 18px}
+.nv{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:0;background:none;cursor:pointer;text-align:start;font-weight:600;color:var(--mut)}
+.nv svg{width:18px;height:18px;flex:none}
+.nv.on,.nv:hover{background:var(--card2);color:var(--ink)}
+.nv.on{box-shadow:inset 3px 0 0 var(--leaf)}html[dir=rtl] .nv.on{box-shadow:inset -3px 0 0 var(--leaf)}
+aside .sp{flex:1}
+main{padding:0 0 80px}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 26px;background:rgba(6,17,12,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top h2{margin:0;font-size:20px}
+.dirty{display:none;align-items:center;gap:8px;font-size:13px;color:var(--gold);font-weight:700}
+.dirty.on{display:inline-flex}.dirty i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.wrap{padding:22px 26px;display:grid;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stats .card b{display:block;font:700 30px/1.1 Montserrat}
+@media(max-width:900px){#app.on{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap}aside img{display:none}aside .sp{display:none}.stats{grid-template-columns:1fr 1fr}.top{padding:12px 16px}.wrap{padding:16px}}
+/* menu */
+.mlay{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+@media(max-width:1000px){.mlay{grid-template-columns:1fr}}
+.clist{display:grid;gap:4px;max-height:72vh;overflow:auto;padding:6px}
+.ci{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:7px 8px;border-radius:10px;border:1px solid transparent;background:none;cursor:pointer;text-align:start}
+.ci img,.ci .ph{width:40px;height:40px;border-radius:8px;object-fit:cover;background:#071710}
+.ci.on{background:var(--card2);border-color:var(--line)}
+.ci small{color:var(--mut)}
+.items{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) 120px auto;gap:10px;align-items:start;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0a1c14}
+.it.off{opacity:.55}
+@media(max-width:800px){.it{grid-template-columns:64px 1fr}.it .pr,.it .act{grid-column:1/-1}}
+.thumb{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;background:#071710;border:1px dashed var(--line);cursor:pointer;display:grid;place-items:center;color:var(--mut)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.big{width:100%;height:150px}
+.thumb span{position:absolute;inset:auto 0 0;font-size:11px;text-align:center;background:rgba(0,0,0,.55);color:#fff;padding:2px}
+.act{display:flex;gap:6px;flex-wrap:wrap}
+.sw{position:relative;width:44px;height:24px;border-radius:99px;background:#2b3b33;border:0;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.sw.on{background:var(--leaf2)}.sw.on::after{inset-inline-start:23px}
+.lang3 input,.lang3 textarea{font-size:14px}
+.lb{font-size:11px;font-weight:700;color:var(--gold);margin-bottom:2px}
+/* texts */
+.tk{display:grid;grid-template-columns:180px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tk code{font-size:12px;color:var(--mut);word-break:break-all}
+@media(max-width:800px){.tk{grid-template-columns:1fr}}
+.nest{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0a1c14}
+.nest .nest{background:#0c2118}
+.nrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:#132e22;border:1px solid var(--line);padding:12px 18px;border-radius:12px;font-weight:700;z-index:50;transition:transform .35s;max-width:90vw}
+#toast.on{transform:translateX(-50%)}
+#toast.err{background:#3a1715;border-color:rgba(229,83,75,.4)}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:none;place-items:center}
+.ov.on{display:grid}.ov .card{display:flex;gap:12px;align-items:center}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--leaf);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="ov" id="ov"><div class="card"><span class="spin"></span><b id="ovt"></b></div></div>
+
+<section id="lock" style="min-height:100vh;display:grid;place-items:center;padding:20px">
+ <form class="card" id="lockf" style="width:min(380px,100%);padding:30px;display:grid;gap:12px">
+  <img src="../img/logo-w.png" alt="So Delicious" style="height:42px;margin-bottom:4px">
+  <h2 id="lockt" style="margin:0">لوحة التحكم</h2>
+  <p class="muted" id="lockp" style="margin:0;font-size:13px">أدخل اسم المستخدم وكلمة المرور.</p>
+  <input id="ku" placeholder="Username" autocomplete="username" dir="ltr">
+  <input id="kp" type="password" placeholder="Password" autocomplete="current-password" dir="ltr">
+  <button class="btn p" type="submit" id="kgo">دخول · Enter</button>
+  <p class="muted" id="kerr" style="color:#ffb3ad;margin:0;font-size:13px"></p>
+ </form>
+</section>
+
+<section id="login">
+ <div class="card">
+  <img src="../img/logo-w.png" alt="So Delicious">
+  <div class="row" style="justify-content:space-between"><h2 data-t="login_t"></h2><div class="row"><button class="btn s" data-lang="ar">عربي</button><button class="btn s" data-lang="en">EN</button></div></div>
+  <p class="muted" style="margin:0" data-t="login_p"></p>
+  <label class="f"><span data-t="owner"></span><input id="lo" placeholder="github-username" autocomplete="username" dir="ltr"></label>
+  <label class="f"><span data-t="repo"></span><input id="lr" placeholder="so-delicious" dir="ltr"></label>
+  <label class="f"><span data-t="branch"></span><input id="lb" value="main" dir="ltr"></label>
+  <label class="f"><span data-t="token"></span><input id="lt" type="password" placeholder="github_pat_…" autocomplete="current-password" dir="ltr"></label>
+  <label class="row" style="font-size:13px;color:var(--mut)"><input type="checkbox" id="lrem" style="width:auto;min-height:0" checked> <span data-t="remember"></span></label>
+  <button class="btn p" id="lgo" data-t="connect"></button>
+  <button class="btn" id="ldemo" data-t="demo"></button>
+  <div class="help"><b data-t="howto"></b><ol id="howto"></ol></div>
+  <p class="muted" id="lerr" style="color:#ffb3ad;margin:0"></p>
+ </div>
+</section>
+
+<div id="app">
+ <aside>
+  <img src="../img/logo-w.png" alt="So Delicious">
+  <button class="nv on" data-v="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span data-t="v_dash"></span></button>
+  <button class="nv" data-v="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3v18M8 3v7a4 4 0 0 1-4 0M16 3c-2 2-2 8 0 9v9"/></svg><span data-t="v_menu"></span></button>
+  <button class="nv" data-v="sig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"/></svg><span data-t="v_sig"></span></button>
+  <button class="nv" data-v="texts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h14"/></svg><span data-t="v_texts"></span></button>
+  <button class="nv" data-v="reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-t="v_reviews"></span></button>
+  <button class="nv" data-v="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span data-t="v_media"></span></button>
+  <button class="nv" data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="v_settings"></span></button>
+  <div class="sp"></div>
+  <div class="row" style="padding:0 8px"><button class="btn s" data-lang="ar">عربي</button><button class="btn s" data-lang="en">EN</button></div>
+  <button class="nv" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span data-t="logout"></span></button>
+ </aside>
+ <main>
+  <div class="top"><h2 id="vt"></h2><div class="row"><span class="dirty" id="dirty"><i></i><span data-t="unsaved"></span></span><button class="btn" id="undo" data-t="discard"></button><button class="btn p" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-t="publish"></span></button></div></div>
+  <div class="wrap" id="view"></div>
+ </main>
+</div>
+<input type="file" id="file" hidden>
+
+<script>
+{
+/* ---------- i18n for the panel ---------- */
+const UI={
+ar:{login_t:"لوحة تحكم سو دليشز",login_p:"سجّل الدخول بمستودع GitHub الخاص بالموقع. كل تعديل تنشره يظهر على الموقع خلال دقيقة تقريباً.",owner:"اسم مستخدم GitHub",repo:"اسم المستودع",branch:"الفرع",token:"رمز الوصول (Token)",remember:"تذكرني على هذا الجهاز",connect:"دخول",demo:"تجربة بدون دخول (للمشاهدة فقط)",howto:"كيف تحصل على الرمز؟",
+howto_l:["افتح github.com/settings/tokens?type=beta","Generate new token ← اختر مستودع الموقع فقط","Permissions ← Contents: Read and write","انسخ الرمز والصقه هنا"],
+v_dash:"الرئيسية",v_menu:"المنيو والأسعار",v_sig:"أطباق التوقيع",v_texts:"نصوص الموقع",v_reviews:"التقييمات",v_media:"الصور والفيديو",v_settings:"التواصل والروابط",logout:"تسجيل خروج",unsaved:"تعديلات غير منشورة",discard:"تراجع",publish:"نشر التعديلات",
+s_cats:"قسم",s_items:"صنف",s_off:"صنف مخفي",s_rev:"تقييم",last:"آخر تحديث",view_site:"فتح الموقع",backup:"تنزيل نسخة احتياطية",restore:"استرجاع من ملف",
+quick:"اختصارات",q_menu:"تعديل الأسعار والأصناف",q_media:"تغيير صور البنر",q_texts:"تعديل النصوص",
+cats:"الأقسام",add_cat:"قسم جديد",add_item:"صنف جديد",search:"بحث…",group:"المجموعة",desc:"الوصف",name:"الاسم",price:"السعر (د.ع)",avail:"ظاهر",cover:"صورة القسم",img:"الصورة",del:"حذف",up:"أعلى",down:"أسفل",confirm_del:"متأكد من الحذف؟",groups:"المجموعات",
+sig_p:"الأطباق اللي تظهر بقسم «توقيع سو دليشز» بالصفحة الرئيسية.",cat:"القسم",item:"الصنف",add:"إضافة",
+txt_p:"كل نصوص الموقع بالعربي والإنكليزي والكوردي. ابحث عن الكلمة اللي تريد تغيّرها.",
+rev_p:"التقييمات اللي تظهر بالموقع. أضف فقط تقييمات حقيقية من ضيوفكم.",branch1:"الفرع الأول",branch2:"الفرع الثاني",text:"النص",stars:"النجوم",add_rev:"تقييم جديد",
+med_p:"اضغط على أي صورة لتغييرها. الصور تُضغط تلقائياً قبل الرفع.",change:"تغيير",
+set_p:"أرقام التواصل وروابط السوشيال والخرائط والمنيو.",
+saved:"تم النشر ✓ الموقع يتحدث خلال دقيقة",err:"حدث خطأ: ",uploading:"جارِ الرفع…",publishing:"جارِ النشر…",loading:"جارِ التحميل…",demo_ro:"وضع التجربة: النشر والرفع معطّلان",bad_login:"تعذّر الدخول. تأكد من الاسم والمستودع والرمز.",conflict:"تم تعديل المحتوى من جهاز آخر. أعد تحميل الصفحة.",
+media_k:{b1_night:"الفرع الأول · ليل",b1_day:"الفرع الأول · نهار",b2_night:"الفرع الثاني · ليل",b2_day:"الفرع الثاني · نهار",vip:"قاعات VIP",birthday:"أعياد الميلاد",family:"المناسبات العائلية",video1:"فيديو الفرع الأول",video2:"فيديو الفرع الثاني",logo:"اللوغو (فاتح)",logoWhite:"اللوغو (أبيض)"},
+set_k:{phone:"رقم الهاتف",whatsapp:"واتساب (بدون +)",instagram:"إنستغرام",facebook:"فيسبوك",snapchat:"سناب شات",tiktok:"تيك توك",menu1:"منيو الفرع الأول",menu2:"منيو الفرع الثاني",review1:"رابط تقييم الفرع الأول",review2:"رابط تقييم الفرع الثاني",map1:"خريطة الفرع الأول",map2:"خريطة الفرع الثاني",since1:"تاريخ افتتاح الفرع الأول",since2:"تاريخ افتتاح الفرع الثاني",heroSeconds:"مدة كل صورة بالبنر (ثواني)"},
+add_row:"إضافة عنصر",big_video:"الفيديو أكبر من 25MB، اضغطه أولاً."},
+en:{login_t:"So Delicious Control Panel",login_p:"Sign in with the website's GitHub repository. Every change you publish appears on the site in about a minute.",owner:"GitHub username",repo:"Repository",branch:"Branch",token:"Access token",remember:"Remember me on this device",connect:"Sign in",demo:"Try without signing in (view only)",howto:"How do I get a token?",
+howto_l:["Open github.com/settings/tokens?type=beta","Generate new token → select only the website repository","Permissions → Contents: Read and write","Copy the token and paste it here"],
+v_dash:"Dashboard",v_menu:"Menu & prices",v_sig:"Signature dishes",v_texts:"Site texts",v_reviews:"Reviews",v_media:"Images & video",v_settings:"Contact & links",logout:"Sign out",unsaved:"Unpublished changes",discard:"Discard",publish:"Publish changes",
+s_cats:"categories",s_items:"items",s_off:"hidden items",s_rev:"reviews",last:"Last update",view_site:"Open website",backup:"Download backup",restore:"Restore from file",
+quick:"Shortcuts",q_menu:"Edit prices & items",q_media:"Change banner photos",q_texts:"Edit texts",
+cats:"Categories",add_cat:"New category",add_item:"New item",search:"Search…",group:"Group",desc:"Description",name:"Name",price:"Price (IQD)",avail:"Visible",cover:"Category image",img:"Image",del:"Delete",up:"Up",down:"Down",confirm_del:"Delete this?",groups:"Groups",
+sig_p:"Dishes shown in the “So Delicious signature” section on the home page.",cat:"Category",item:"Item",add:"Add",
+txt_p:"Every text on the site in Arabic, English and Kurdish. Search for the words you want to change.",
+rev_p:"Reviews shown on the site. Only add real reviews from your guests.",branch1:"Branch 1",branch2:"Branch 2",text:"Text",stars:"Stars",add_rev:"New review",
+med_p:"Click any image to replace it. Images are compressed automatically before upload.",change:"Change",
+set_p:"Phone numbers, social links, maps and menu links.",
+saved:"Published ✓ the site updates within a minute",err:"Error: ",uploading:"Uploading…",publishing:"Publishing…",loading:"Loading…",demo_ro:"Demo mode: publishing and uploads are off",bad_login:"Could not sign in. Check the username, repository and token.",conflict:"Content was changed from another device. Reload the page.",
+media_k:{b1_night:"Branch 1 · night",b1_day:"Branch 1 · day",b2_night:"Branch 2 · night",b2_day:"Branch 2 · day",vip:"VIP halls",birthday:"Birthdays",family:"Family events",video1:"Branch 1 video",video2:"Branch 2 video",logo:"Logo (light)",logoWhite:"Logo (white)"},
+set_k:{phone:"Phone",whatsapp:"WhatsApp (no +)",instagram:"Instagram",facebook:"Facebook",snapchat:"Snapchat",tiktok:"TikTok",menu1:"Branch 1 menu",menu2:"Branch 2 menu",review1:"Branch 1 review link",review2:"Branch 2 review link",map1:"Branch 1 map",map2:"Branch 2 map",since1:"Branch 1 opening date",since2:"Branch 2 opening date",heroSeconds:"Seconds per banner slide"},
+add_row:"Add entry",big_video:"Video is over 25MB, compress it first."}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ---- passcode gate (soft lock; real write-access is the GitHub token) ---- */
+const GATE={user:"admin",salt:"c6a8478184f83e76",hash:"42acdda1f1e6b090eeab870b8a3d392927f28dbeebfbb1563a94ca6709656230"};
+async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+$('#lockf').addEventListener('submit',async e=>{e.preventDefault(); const uok=$('#ku').value.trim()===GATE.user; const h=await sha256(GATE.salt+$('#kp').value); if(uok&&h===GATE.hash){try{sessionStorage.setItem('sda_ok','1')}catch(_){} $('#lock').style.display='none';} else $('#kerr').textContent='✗';});
+try{if(sessionStorage.getItem('sda_ok')==='1') $('#lock').style.display='none';}catch(_){}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let ui=store.get('sda_lang')||'ar', C=null, orig='', sha=null, gh=null, demo=false, view='dash', curCat=0, q='';
+const u=k=>UI[ui][k]??UI.en[k]??k;
+const LANGS=[['ar','عربي'],['en','English'],['ku','Kurdî']];
+function toast(m,bad){const t=$('#toast'); t.textContent=m; t.className=bad?'on err':'on'; clearTimeout(t._t); t._t=setTimeout(()=>t.className=bad?'err':'',3200);}
+function busy(m){$('#ovt').textContent=m||''; $('#ov').classList.toggle('on',!!m);}
+function applyUI(){document.documentElement.lang=ui; document.documentElement.dir=ui==='ar'?'rtl':'ltr'; $$('[data-t]').forEach(e=>e.textContent=u(e.dataset.t)); $('#howto').innerHTML=u('howto_l').map(x=>'<li>'+esc(x)+'</li>').join(''); if(C) render();}
+$$('[data-lang]').forEach(b=>b.onclick=()=>{ui=b.dataset.lang; store.set('sda_lang',ui); applyUI();});
+/* ---------- GitHub API ---------- */
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+async function api(path,opt={}){const r=await fetch('https://api.github.com/repos/'+gh.o+'/'+gh.r+path,{...opt,headers:{'Authorization':'Bearer '+gh.t,'Accept':'application/vnd.github+json',...(opt.headers||{})}}); if(!r.ok){const e=new Error(r.status+' '+(await r.text()).slice(0,160)); e.status=r.status; throw e;} return r.json();}
+async function getSha(path){try{return (await api('/contents/'+path+'?ref='+encodeURIComponent(gh.b))).sha}catch(e){return null}}
+async function putFile(path,b64,msg){const s=await getSha(path); return api('/contents/'+path,{method:'PUT',body:JSON.stringify({message:msg,content:b64,branch:gh.b,...(s?{sha:s}:{})})});}
+async function loadRemote(){const j=await api('/contents/content.json?ref='+encodeURIComponent(gh.b)); sha=j.sha; let txt; if(j.content) txt=b64d(j.content); else {const r=await fetch(j.download_url,{cache:'no-store'}); txt=await r.text();} return JSON.parse(txt);}
+/* ---------- login ---------- */
+$('#lo').value=store.get('sda_o')||''; $('#lr').value=store.get('sda_r')||''; $('#lb').value=store.get('sda_b')||'main'; $('#lt').value=store.get('sda_t')||'';
+$('#lgo').onclick=async()=>{gh={o:$('#lo').value.trim(),r:$('#lr').value.trim(),b:$('#lb').value.trim()||'main',t:$('#lt').value.trim()}; if(!gh.o||!gh.r||!gh.t) return; $('#lerr').textContent=''; busy(u('loading'));
+ try{C=await loadRemote(); demo=false; if($('#lrem').checked){store.set('sda_o',gh.o);store.set('sda_r',gh.r);store.set('sda_b',gh.b);store.set('sda_t',gh.t);} enter();}catch(e){$('#lerr').textContent=u('bad_login')+' ('+e.message.slice(0,60)+')';} busy();};
+$('#ldemo').onclick=async()=>{busy(u('loading')); try{C=await (await fetch('../content.json',{cache:'no-store'})).json(); demo=true; enter(); toast(u('demo_ro'));}catch(e){toast(u('err')+e.message,1)} busy();};
+$('#logout').onclick=()=>{if(isDirty()&&!confirm(u('unsaved')+'?'))return; store.del('sda_t'); location.reload();};
+function enter(){orig=JSON.stringify(C); $('#login').style.display='none'; $('#app').classList.add('on'); render(); markDirty();}
+/* ---------- state ---------- */
+const isDirty=()=>C&&JSON.stringify(C)!==orig;
+function markDirty(){const d=isDirty(); $('#dirty').classList.toggle('on',d); $('#save').disabled=!d||demo; $('#undo').disabled=!d;}
+addEventListener('beforeunload',e=>{if(isDirty()){e.preventDefault();e.returnValue=''}});
+$('#undo').onclick=()=>{if(!confirm(u('discard')+'?'))return; C=JSON.parse(orig); render(); markDirty();};
+$('#save').onclick=async()=>{if(demo){toast(u('demo_ro'),1);return} busy(u('publishing'));
+ try{C.updated=new Date().toISOString(); const body=JSON.stringify(C,null,1); const r=await api('/contents/content.json',{method:'PUT',body:JSON.stringify({message:'Update site content from control panel',content:b64e(body),branch:gh.b,sha})}); sha=r.content.sha; orig=JSON.stringify(C); markDirty(); toast(u('saved'));}
+ catch(e){toast(e.status===409?u('conflict'):u('err')+e.message,1)} busy();};
+/* ---------- image upload ---------- */
+function pickFile(accept){return new Promise(res=>{const f=$('#file'); f.value=''; f.accept=accept; f.onchange=()=>res(f.files[0]||null); f.click();});}
+async function toWebp(file,max){const bm=await createImageBitmap(file); const s=Math.min(1,max/Math.max(bm.width,bm.height)); const c=document.createElement('canvas'); c.width=Math.round(bm.width*s); c.height=Math.round(bm.height*s); c.getContext('2d').drawImage(bm,0,0,c.width,c.height); const blob=await new Promise(r=>c.toBlob(r,'image/webp',.84)); return blob;}
+const blobB64=b=>new Promise(r=>{const f=new FileReader(); f.onload=()=>r(f.result.split(',')[1]); f.readAsDataURL(b);});
+const slug=s=>String(s||'img').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'img';
+const preview={}; let ITEMS={}; fetch('../img/items.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{ITEMS=j}).catch(()=>{});
+async function upload(kind,max,hint){ if(demo){toast(u('demo_ro'),1); return null;}
+ const file=await pickFile(kind==='video'?'video/mp4,video/webm':'image/*'); if(!file) return null;
+ busy(u('uploading'));
+ try{let blob=file, ext=kind==='video'?(file.name.split('.').pop()||'mp4').toLowerCase():'webp';
+  if(kind!=='video') blob=await toWebp(file,max); else if(file.size>25e6){toast(u('big_video'),1); busy(); return null;}
+  const path=(kind==='video'?'vid/':'img/uploads/')+Date.now().toString(36)+'-'+slug(hint)+'.'+ext;
+  await putFile(path,await blobB64(blob),'Upload '+path); preview[path]=URL.createObjectURL(blob); busy(); return path;}
+ catch(e){busy(); toast(u('err')+e.message,1); return null;}}
+const src=p=>{if(!p)return''; if(preview[p])return preview[p]; if(p.indexOf('img/m/')===0){const k=p.split('/').pop().replace('.webp',''); if(ITEMS[k])return ITEMS[k];} return '../'+p;};
+/* ---------- views ---------- */
+const NAV={dash:'v_dash',menu:'v_menu',sig:'v_sig',texts:'v_texts',reviews:'v_reviews',media:'v_media',settings:'v_settings'};
+$$('.nv[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v; q=''; render(); scrollTo(0,0);});
+function render(){ $$('.nv[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view)); $('#vt').textContent=u(NAV[view]); ({dash:vDash,menu:vMenu,sig:vSig,texts:vTexts,reviews:vReviews,media:vMedia,settings:vSettings})[view](); markDirty(); }
+const L3=(obj,key,multi)=>'<div class="g3 lang3">'+LANGS.map(([l,n])=>'<div><div class="lb">'+n+'</div>'+(multi?'<textarea data-b="'+key+'.'+l+'" dir="'+(l==='en'?'ltr':'rtl')+'">'+esc(obj[l])+'</textarea>':'<input data-b="'+key+'.'+l+'" value="'+esc(obj[l])+'" dir="'+(l==='en'?'ltr':'rtl')+'">')+'</div>').join('')+'</div>';
+/* binding: data-b paths are resolved against C */
+function getP(path){return path.split('.').reduce((o,k)=>o==null?o:o[k],C);}
+function setP(path,v){const ks=path.split('.'); const last=ks.pop(); const o=ks.reduce((o,k)=>o[k],C); o[last]=v;}
+$('#view').addEventListener('input',e=>{const el=e.target.closest('[data-b]'); if(!el) return; let v=el.value; if(el.dataset.num!==undefined) v=v===''?0:Number(v); setP(el.dataset.b,v); markDirty(); if(el.dataset.live) refreshLive();});
+function refreshLive(){ if(view==='menu') $('#clist').innerHTML=catList(); }
+function vDash(){const items=C.categories.reduce((a,c)=>a+c.items.length,0), off=C.categories.reduce((a,c)=>a+c.items.filter(x=>x.available===false).length,0);
+ $('#view').innerHTML='<div class="stats"><div class="card"><b>'+C.categories.length+'</b><span class="muted">'+u('s_cats')+'</span></div><div class="card"><b>'+items+'</b><span class="muted">'+u('s_items')+'</span></div><div class="card"><b>'+off+'</b><span class="muted">'+u('s_off')+'</span></div><div class="card"><b>'+C.reviews.length+'</b><span class="muted">'+u('s_rev')+'</span></div></div>'
+ +'<div class="card"><h3>'+u('quick')+'</h3><div class="row"><button class="btn" data-go="menu">'+u('q_menu')+'</button><button class="btn" data-go="media">'+u('q_media')+'</button><button class="btn" data-go="texts">'+u('q_texts')+'</button><a class="btn" href="../" target="_blank" rel="noopener">'+u('view_site')+'</a></div></div>'
+ +'<div class="card"><div class="row" style="justify-content:space-between"><span class="muted">'+u('last')+': <b dir="ltr">'+esc((C.updated||'').replace('T',' ').slice(0,16))+'</b></span><div class="row"><button class="btn" id="bk">'+u('backup')+'</button><button class="btn" id="rs">'+u('restore')+'</button></div></div></div>';
+ $$('[data-go]').forEach(b=>b.onclick=()=>{view=b.dataset.go; render();});
+ $('#bk').onclick=()=>{const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,1)],{type:'application/json'})); a.download='so-delicious-content-'+new Date().toISOString().slice(0,10)+'.json'; a.click();};
+ $('#rs').onclick=async()=>{const f=await pickFile('application/json'); if(!f) return; try{const j=JSON.parse(await f.text()); if(!j.categories||!j.texts) throw new Error('invalid file'); C=j; render(); toast('✓');}catch(e){toast(u('err')+e.message,1)}};}
+function catList(){const s=q.toLowerCase(); return C.categories.map((c,i)=>({c,i})).filter(({c})=>!s||JSON.stringify(c.name).toLowerCase().includes(s)||c.items.some(x=>JSON.stringify(x.name).toLowerCase().includes(s))).map(({c,i})=>'<button class="ci'+(i===curCat?' on':'')+'" data-ci="'+i+'">'+(c.cover?'<img src="'+esc(src(c.cover))+'" alt="">':'<span class="ph"></span>')+'<span><b>'+esc(c.name[ui]||c.name.ar)+'</b><br><small>'+c.items.length+' '+u('s_items')+'</small></span><span class="tag">'+esc((C.groups.find(g=>g.id===c.group)||{name:{}}).name[ui]||'')+'</span></button>').join('');}
+function vMenu(){ if(curCat>=C.categories.length) curCat=0; const c=C.categories[curCat], P='categories.'+curCat;
+ $('#view').innerHTML='<div class="mlay"><div class="card" style="padding:12px"><div class="row" style="margin-bottom:8px"><input id="mq" placeholder="'+u('search')+'" value="'+esc(q)+'"><button class="btn s" id="addc">+ '+u('add_cat')+'</button></div><div class="clist" id="clist">'+catList()+'</div></div>'
+ +(c?'<div style="display:grid;gap:14px"><div class="card" style="display:grid;gap:12px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">'+esc(c.name[ui]||c.name.ar)+'</h3><div class="act"><button class="btn s" id="cu">↑ '+u('up')+'</button><button class="btn s" id="cd">↓ '+u('down')+'</button><button class="btn s d" id="cx">'+u('del')+'</button></div></div>'
+ +'<div class="g2"><div style="display:grid;gap:10px"><label class="f">'+u('name')+'</label>'+L3(c.name,P+'.name').replace(/data-b=/g,'data-live="1" data-b=')+'<label class="f">'+u('group')+'<select data-b="'+P+'.group">'+C.groups.map(g=>'<option value="'+esc(g.id)+'"'+(g.id===c.group?' selected':'')+'>'+esc(g.name[ui]||g.id)+'</option>').join('')+'</select></label></div>'
+ +'<div><label class="f">'+u('cover')+'</label><div class="thumb big" id="ccov">'+(c.cover?'<img src="'+esc(src(c.cover))+'" alt="">':'+')+'<span>'+u('change')+'</span></div></div></div>'
+ +'<label class="f">'+u('desc')+'</label>'+L3(c.desc,P+'.desc',1)+'</div>'
+ +'<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0">'+u('s_items')+' ('+c.items.length+')</h3><button class="btn s p" id="addi">+ '+u('add_item')+'</button></div><div class="items">'
+ +c.items.map((x,j)=>'<div class="it'+(x.available===false?' off':'')+'"><div class="thumb" data-img="'+j+'">'+(x.img?'<img src="'+esc(src(x.img))+'" alt="" loading="lazy">':'+')+'</div><div>'+L3(x.name,P+'.items.'+j+'.name')+'</div><div class="pr"><div class="lb">'+u('price')+'</div><input type="number" min="0" step="250" data-num data-b="'+P+'.items.'+j+'.price" value="'+esc(x.price)+'" dir="ltr"><div class="row" style="margin-top:8px;font-size:12px;color:var(--mut)"><button class="sw'+(x.available!==false?' on':'')+'" data-av="'+j+'" aria-label="'+u('avail')+'"></button>'+u('avail')+'</div></div><div class="act"><button class="btn s" data-iu="'+j+'" aria-label="'+u('up')+'">↑</button><button class="btn s" data-id="'+j+'" aria-label="'+u('down')+'">↓</button><button class="btn s d" data-ix="'+j+'">'+u('del')+'</button></div></div>').join('')
+ +'</div></div></div>':'')+'</div>';
+ $('#mq').oninput=e=>{q=e.target.value; $('#clist').innerHTML=catList();};
+ $('#clist').onclick=e=>{const b=e.target.closest('.ci'); if(b){curCat=+b.dataset.ci; vMenu();}};
+ $('#addc').onclick=()=>{C.categories.push({id:'c'+Date.now().toString(36),group:C.groups[0].id,name:{ar:'قسم جديد',en:'New category',ku:'بەشی نوێ'},desc:{ar:'',en:'',ku:''},cover:'',items:[]}); curCat=C.categories.length-1; vMenu(); markDirty();};
+ if(!c) return;
+ const mv=(arr,i,d)=>{const j=i+d; if(j<0||j>=arr.length) return false; [arr[i],arr[j]]=[arr[j],arr[i]]; return true;};
+ $('#cu').onclick=()=>{if(mv(C.categories,curCat,-1)){curCat--; vMenu(); markDirty();}}; $('#cd').onclick=()=>{if(mv(C.categories,curCat,1)){curCat++; vMenu(); markDirty();}};
+ $('#cx').onclick=()=>{if(!confirm(u('confirm_del'))) return; const id=C.categories[curCat].id; C.categories.splice(curCat,1); C.signature=C.signature.filter(s=>s.cat!==id); curCat=0; vMenu(); markDirty();};
+ $('#ccov').onclick=async()=>{const p=await upload('img',1400,c.name.en); if(p){c.cover=p; vMenu(); markDirty();}};
+ $('#addi').onclick=()=>{c.items.push({name:{ar:'',en:'',ku:''},price:0,img:'',available:true}); vMenu(); markDirty();};
+ $('#view').querySelector('.items').onclick=async e=>{const t=e.target.closest('[data-img],[data-av],[data-iu],[data-id],[data-ix]'); if(!t) return; const d=t.dataset;
+  if(d.img!==undefined){const x=c.items[+d.img]; const p=await upload('img',900,x.name.en); if(p){x.img=p; vMenu(); markDirty();}}
+  else if(d.av!==undefined){const x=c.items[+d.av]; x.available=x.available===false; vMenu(); markDirty();}
+  else if(d.iu!==undefined){if(mv(c.items,+d.iu,-1)){vMenu(); markDirty();}}
+  else if(d.id!==undefined){if(mv(c.items,+d.id,1)){vMenu(); markDirty();}}
+  else if(d.ix!==undefined){if(confirm(u('confirm_del'))){c.items.splice(+d.ix,1); vMenu(); markDirty();}}};}
+function vSig(){ const catOpt=sel=>C.categories.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===sel?' selected':'')+'>'+esc(c.name[ui]||c.name.ar)+'</option>').join('');
+ $('#view').innerHTML='<p class="muted" style="margin:0">'+u('sig_p')+'</p>'+C.signature.map((s,i)=>{const c=C.categories.find(x=>x.id===s.cat)||C.categories[0]; return '<div class="card it" style="grid-template-columns:120px 1fr 1fr auto;align-items:center"><div class="thumb" style="width:120px;height:90px" data-sg="'+i+'">'+(s.img?'<img src="'+esc(src(s.img))+'" alt="">':'+')+'<span>'+u('change')+'</span></div><label class="f">'+u('cat')+'<select data-sc="'+i+'">'+catOpt(s.cat)+'</select></label><label class="f">'+u('item')+'<select data-si="'+i+'">'+c.items.map((x,j)=>'<option value="'+j+'"'+(j===s.item?' selected':'')+'>'+esc(x.name[ui]||x.name.ar)+'</option>').join('')+'</select></label><div class="act"><button class="btn s" data-su="'+i+'">↑</button><button class="btn s" data-sd="'+i+'">↓</button><button class="btn s d" data-sx="'+i+'">'+u('del')+'</button></div></div>'}).join('')+'<div><button class="btn p" id="adds">+ '+u('add')+'</button></div>';
+ $('#adds').onclick=()=>{const c=C.categories[0]; C.signature.push({cat:c.id,item:0,img:c.items[0]?c.items[0].img:''}); vSig(); markDirty();};
+ $('#view').onchange=e=>{const t=e.target; if(t.dataset.sc!==undefined){const s=C.signature[+t.dataset.sc]; s.cat=t.value; s.item=0; const c=C.categories.find(x=>x.id===s.cat); s.img=c&&c.items[0]?c.items[0].img:s.img; vSig(); markDirty();} else if(t.dataset.si!==undefined){const s=C.signature[+t.dataset.si]; s.item=+t.value; markDirty();}};
+ $('#view').onclick=async e=>{const t=e.target.closest('[data-sg],[data-su],[data-sd],[data-sx]'); if(!t) return; const d=t.dataset; const A=C.signature;
+  if(d.sg!==undefined){const p=await upload('img',1600,'signature'); if(p){A[+d.sg].img=p; vSig(); markDirty();}}
+  else if(d.su!==undefined){const i=+d.su; if(i>0){[A[i-1],A[i]]=[A[i],A[i-1]]; vSig(); markDirty();}}
+  else if(d.sd!==undefined){const i=+d.sd; if(i<A.length-1){[A[i+1],A[i]]=[A[i],A[i+1]]; vSig(); markDirty();}}
+  else if(d.sx!==undefined){if(confirm(u('confirm_del'))){A.splice(+d.sx,1); vSig(); markDirty();}}};}
+/* generic editor for nested text values (arrays / objects) */
+function nested(v,path){ if(typeof v==='string'||typeof v==='number') return '<textarea data-b="'+path+'"'+(typeof v==='number'?' data-num':'')+' rows="2">'+esc(v)+'</textarea>';
+ if(Array.isArray(v)) return '<div class="nest">'+v.map((x,i)=>'<div class="nrow">'+nested(x,path+'.'+i)+'<button class="btn s d" data-nx="'+path+'" data-ni="'+i+'">×</button></div>').join('')+'<div><button class="btn s" data-na="'+path+'">+ '+u('add_row')+'</button></div></div>';
+ if(v&&typeof v==='object') return '<div class="nest">'+Object.keys(v).map(k=>'<div><div class="lb">'+esc(k)+'</div>'+nested(v[k],path+'.'+k)+'</div>').join('')+'</div>';
+ return '';}
+function vTexts(){ const keys=Object.keys(C.texts.ar); const s=q.toLowerCase();
+ const shown=keys.filter(k=>!s||k.toLowerCase().includes(s)||LANGS.some(([l])=>JSON.stringify(C.texts[l][k]??'').toLowerCase().includes(s)));
+ $('#view').innerHTML='<p class="muted" style="margin:0">'+u('txt_p')+'</p><input id="tq" placeholder="'+u('search')+'" value="'+esc(q)+'"><div class="card" style="padding:4px 18px">'+shown.map(k=>{const v=C.texts.ar[k]; return '<div class="tk"><code dir="ltr">'+esc(k)+'</code><div class="g3">'+LANGS.map(([l,n])=>'<div><div class="lb">'+n+'</div>'+(typeof v==='string'?'<textarea rows="2" data-b="texts.'+l+'.'+k+'" dir="'+(l==='en'?'ltr':'rtl')+'">'+esc(C.texts[l][k])+'</textarea>':nested(C.texts[l][k],'texts.'+l+'.'+k))+'</div>').join('')+'</div></div>'}).join('')+'</div>';
+ const tq=$('#tq'); tq.oninput=e=>{q=e.target.value; clearTimeout(tq._t); tq._t=setTimeout(()=>{vTexts(); const n=$('#tq'); n.focus(); n.setSelectionRange(n.value.length,n.value.length);},250);};
+ $('#view').onclick=e=>{const a=e.target.closest('[data-na]'), x=e.target.closest('[data-nx]'); if(a){const arr=getP(a.dataset.na); const tpl=arr.length?JSON.parse(JSON.stringify(arr[arr.length-1])):''; const blank=v=>typeof v==='string'?'':typeof v==='number'?0:Array.isArray(v)?v.map(blank):Object.fromEntries(Object.entries(v).map(([k,w])=>[k,blank(w)])); arr.push(blank(tpl)); vTexts(); markDirty();} else if(x){if(confirm(u('confirm_del'))){getP(x.dataset.nx).splice(+x.dataset.ni,1); vTexts(); markDirty();}}};}
+function vReviews(){ $('#view').innerHTML='<p class="muted" style="margin:0">'+u('rev_p')+'</p>'+C.reviews.map((r,i)=>'<div class="card" style="display:grid;gap:10px"><div class="g3"><label class="f">'+u('name')+'<input data-b="reviews.'+i+'.name" value="'+esc(r.name)+'"></label><label class="f">'+u('branch')+'<select data-rb="'+i+'"><option value="1"'+(r.branch===1?' selected':'')+'>'+u('branch1')+'</option><option value="2"'+(r.branch===2?' selected':'')+'>'+u('branch2')+'</option></select></label><div class="row" style="justify-content:flex-end"><button class="btn s" data-ru="'+i+'">↑</button><button class="btn s" data-rd="'+i+'">↓</button><button class="btn s d" data-rx="'+i+'">'+u('del')+'</button></div></div><label class="f">'+u('text')+'</label>'+L3(r.text,'reviews.'+i+'.text',1)+'</div>').join('')+'<div><button class="btn p" id="addr">+ '+u('add_rev')+'</button></div>';
+ $('#addr').onclick=()=>{C.reviews.push({name:'',branch:1,text:{ar:'',en:'',ku:''},stars:5}); vReviews(); markDirty();};
+ $('#view').onchange=e=>{const t=e.target; if(t.dataset.rb!==undefined){C.reviews[+t.dataset.rb].branch=+t.value; markDirty();}};
+ $('#view').onclick=e=>{const t=e.target.closest('[data-ru],[data-rd],[data-rx]'); if(!t) return; const A=C.reviews, d=t.dataset;
+  if(d.ru!==undefined){const i=+d.ru; if(i>0){[A[i-1],A[i]]=[A[i],A[i-1]]; vReviews(); markDirty();}}
+  else if(d.rd!==undefined){const i=+d.rd; if(i<A.length-1){[A[i+1],A[i]]=[A[i],A[i+1]]; vReviews(); markDirty();}}
+  else if(confirm(u('confirm_del'))){A.splice(+d.rx,1); vReviews(); markDirty();}};}
+function vMedia(){ const K=u('media_k');
+ $('#view').innerHTML='<p class="muted" style="margin:0">'+u('med_p')+'</p><div class="g3">'+Object.keys(C.media).map(k=>{const p=C.media[k], vid=/\.(mp4|webm)$/i.test(p); return '<div class="card" style="display:grid;gap:10px"><b>'+esc(K[k]||k)+'</b><div class="thumb big" data-md="'+esc(k)+'">'+(vid?'<video src="'+esc(src(p))+'" muted playsinline style="width:100%;height:100%;object-fit:cover"></video>':'<img src="'+esc(src(p))+'" alt="" style="'+(k.startsWith('logo')?'object-fit:contain;padding:14px;background:'+(k==='logoWhite'?'#0c2017':'#f5f2ea'):'')+'">')+'<span>'+u('change')+'</span></div><code class="muted" dir="ltr" style="font-size:11px">'+esc(p)+'</code></div>'}).join('')+'</div>';
+ $('#view').onclick=async e=>{const t=e.target.closest('[data-md]'); if(!t) return; const k=t.dataset.md, vid=/^video/.test(k); const p=await upload(vid?'video':'img',k.startsWith('logo')?1200:2560,k); if(p){C.media[k]=p; vMedia(); markDirty();}};}
+function vSettings(){ const K=u('set_k');
+ $('#view').innerHTML='<p class="muted" style="margin:0">'+u('set_p')+'</p><div class="card g2">'+Object.keys(C.settings).map(k=>'<label class="f">'+esc(K[k]||k)+'<input data-b="settings.'+k+'"'+(typeof C.settings[k]==='number'?' data-num type="number"':'')+' value="'+esc(C.settings[k])+'" dir="ltr"></label>').join('')+'</div>';}
+applyUI();
+if(store.get('sda_t')&&store.get('sda_o')&&store.get('sda_r')) $('#lgo').click();
+}
+</script>
+</body>
+</html>
